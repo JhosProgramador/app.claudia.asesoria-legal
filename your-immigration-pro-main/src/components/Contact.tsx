@@ -3,8 +3,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Mail, Phone, MapPin, Clock, Send } from "lucide-react";
+import { Mail, Phone, Clock, Send, MessageCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+
+const WHATSAPP_NUMBER = "15714178522";
+const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=Hola%2C%20me%20gustar%C3%ADa%20obtener%20informaci%C3%B3n%20sobre%20sus%20servicios%20de%20preparaci%C3%B3n%20de%20documentos%20migratorios.`;
 
 const Contact = () => {
   const { toast } = useToast();
@@ -19,12 +22,10 @@ const Contact = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-
-    // Simulate form submission
     setTimeout(() => {
       toast({
         title: "¡Mensaje Enviado!",
-        description: "Nos pondremos en contacto contigo pronto.",
+        description: "Me pondré en contacto contigo pronto.",
       });
       setFormData({ name: "", email: "", phone: "", message: "" });
       setIsSubmitting(false);
@@ -40,15 +41,34 @@ const Contact = () => {
       <div className="container mx-auto px-4">
         <div className="text-center mb-16 animate-fade-in">
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-            Agenda tu Consulta Gratuita
+            Hablemos sobre tu Trámite
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Estamos aquí para ayudarte. Contáctanos hoy y da el primer paso hacia tu futuro en Estados Unidos.
+            Contáctame hoy y da el primer paso en la preparación de tus documentos migratorios — en español y sin complicaciones.
+          </p>
+
+          {/* WhatsApp destacado */}
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-3 mt-6 px-8 py-4 rounded-full font-bold text-white text-lg
+              bg-[#25D366] hover:bg-[#1ebe5d] shadow-lg hover:shadow-xl
+              transition-all duration-200 hover:scale-105 active:scale-95"
+          >
+            <svg viewBox="0 0 24 24" className="h-6 w-6 fill-current" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Escríbeme
+          </a>
+
+          <p className="text-sm text-muted-foreground mt-3">
+            ¿Prefieres un formulario? Complétalo abajo y te respondo en menos de 24 horas.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-          {/* Contact Information Cards */}
+          {/* Contact Info Cards */}
           <div className="space-y-6 animate-fade-in">
             <Card className="border-none shadow-elegant bg-card">
               <CardHeader>
@@ -58,10 +78,31 @@ const Contact = () => {
                 <CardTitle className="text-lg">Teléfono</CardTitle>
               </CardHeader>
               <CardContent>
-                <a href="tel:+15714451881" className="text-primary hover:text-primary-light font-semibold text-lg transition-colors">
-                  +1 (571) 445-1881
+                <a href="tel:+15714178522" className="text-primary hover:text-primary-light font-semibold text-lg transition-colors">
+                  +1 (571) 417-8522
                 </a>
                 <p className="text-muted-foreground text-sm mt-2">Lun - Vie: 9:00 AM - 6:00 PM</p>
+              </CardContent>
+            </Card>
+
+            {/* WhatsApp card */}
+            <Card className="border-none shadow-elegant bg-[#f0fdf4]">
+              <CardHeader>
+                <div className="w-12 h-12 bg-[#25D366] rounded-lg flex items-center justify-center mb-2">
+                  <MessageCircle className="h-6 w-6 text-white" />
+                </div>
+                <CardTitle className="text-lg">WhatsApp</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#25D366] hover:text-[#1ebe5d] font-semibold text-lg transition-colors"
+                >
+                  +1 (571) 417-8522
+                </a>
+                <p className="text-muted-foreground text-sm mt-2">Respuesta rápida por chat</p>
               </CardContent>
             </Card>
 
@@ -73,28 +114,12 @@ const Contact = () => {
                 <CardTitle className="text-lg">Email</CardTitle>
               </CardHeader>
               <CardContent>
-                <a href="mailto:claucarrillor@hotmail.com" className="text-primary hover:text-primary-light font-semibold text-lg transition-colors break-all">
-                  	claucarrillor@hotmail.com
+                <a href="mailto:cmedocumentpreparer@gmail.com" className="text-primary hover:text-primary-light font-semibold text-base transition-colors break-all">
+                  cmedocumentpreparer@gmail.com
                 </a>
                 <p className="text-muted-foreground text-sm mt-2">Respuesta en 24 horas</p>
               </CardContent>
             </Card>
-
-            {/* <Card className="border-none shadow-elegant bg-card">
-              <CardHeader>
-                <div className="w-12 h-12 bg-gradient-primary rounded-lg flex items-center justify-center mb-2">
-                  <MapPin className="h-6 w-6 text-primary-foreground" />
-                </div>
-                <CardTitle className="text-lg">Oficina</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground">
-                  123 Main Street<br />
-                  Suite 456<br />
-                  Miami, FL 33101
-                </p>
-              </CardContent>
-            </Card> */}
 
             <Card className="border-none shadow-elegant bg-gradient-primary text-white">
               <CardHeader>
@@ -116,9 +141,9 @@ const Contact = () => {
           <div className="lg:col-span-2 animate-fade-in-up">
             <Card className="border-none shadow-elegant bg-card">
               <CardHeader>
-                <CardTitle className="text-2xl">Envíanos un Mensaje</CardTitle>
+                <CardTitle className="text-2xl">Envíame un Mensaje</CardTitle>
                 <CardDescription className="text-base">
-                  Completa el formulario y nos pondremos en contacto contigo lo antes posible.
+                  Cuéntame qué trámite necesitas y me pondré en contacto contigo lo antes posible.
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -128,30 +153,13 @@ const Contact = () => {
                       <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
                         Nombre Completo *
                       </label>
-                      <Input
-                        id="name"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        required
-                        placeholder="Tu nombre"
-                        className="bg-background"
-                      />
+                      <Input id="name" name="name" value={formData.name} onChange={handleChange} required placeholder="Tu nombre" className="bg-background" />
                     </div>
                     <div>
                       <label htmlFor="phone" className="block text-sm font-medium text-foreground mb-2">
                         Teléfono *
                       </label>
-                      <Input
-                        id="phone"
-                        name="phone"
-                        type="tel"
-                        value={formData.phone}
-                        onChange={handleChange}
-                        required
-                        placeholder="(123) 456-7890"
-                        className="bg-background"
-                      />
+                      <Input id="phone" name="phone" type="tel" value={formData.phone} onChange={handleChange} required placeholder="(123) 456-7890" className="bg-background" />
                     </div>
                   </div>
 
@@ -159,43 +167,23 @@ const Contact = () => {
                     <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
                       Correo Electrónico *
                     </label>
-                    <Input
-                      id="email"
-                      name="email"
-                      type="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      placeholder="tu@email.com"
-                      className="bg-background"
-                    />
+                    <Input id="email" name="email" type="email" value={formData.email} onChange={handleChange} required placeholder="tu@email.com" className="bg-background" />
                   </div>
 
                   <div>
                     <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
-                      Cuéntanos sobre tu caso *
+                      ¿Qué trámite necesitas? *
                     </label>
-                    <Textarea
-                      id="message"
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      required
-                      placeholder="Describe brevemente tu situación y cómo podemos ayudarte..."
-                      rows={6}
-                      className="bg-background resize-none"
-                    />
+                    <Textarea id="message" name="message" value={formData.message} onChange={handleChange} required placeholder="Cuéntame qué documentos o formularios necesitas preparar..." rows={6} className="bg-background resize-none" />
                   </div>
 
                   <Button
                     type="submit"
                     disabled={isSubmitting}
                     size="lg"
-                    className="w-full bg-gradient-primary hover:opacity-90 text-primary-foreground font-semibold py-6 text-lg shadow-elegant transition-all hover:scale-105"
+                    className="w-full bg-gradient-primary hover:opacity-90 text-primary-foreground font-semibold py-6 text-lg shadow-elegant transition-all hover:scale-105 rounded-full"
                   >
-                    {isSubmitting ? (
-                      "Enviando..."
-                    ) : (
+                    {isSubmitting ? "Enviando..." : (
                       <>
                         <Send className="mr-2 h-5 w-5" />
                         Enviar Mensaje
@@ -204,8 +192,9 @@ const Contact = () => {
                   </Button>
 
                   <p className="text-sm text-muted-foreground text-center">
-                    Al enviar este formulario, aceptas que nos pongamos en contacto contigo. 
                     Tu información es completamente confidencial.
+                    <br />
+                    <span className="text-xs mt-1 block">No brindo asesoría legal ni represento clientes ante USCIS o corte.</span>
                   </p>
                 </form>
               </CardContent>

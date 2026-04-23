@@ -6,6 +6,8 @@ import Testimonials from "@/components/Testimonials";
 import FAQ from "@/components/FAQ";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import CommunityResources from "@/components/Communityresources";
+import HowItWorks from "@/components/Howitworks";
 
 const Index = () => {
   return (
@@ -16,7 +18,9 @@ const Index = () => {
         <Services />
         <About />
         <Testimonials />
+        <HowItWorks />
         <FAQ />
+        <CommunityResources />
         <Contact />
       </main>
       <Footer />

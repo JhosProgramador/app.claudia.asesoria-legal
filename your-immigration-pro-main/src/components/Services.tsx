@@ -1,59 +1,36 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { FileText, Users, Heart, Shield, Home, Briefcase } from "lucide-react";
+import ScrollReveal from "@/components/Scrollreveal";
 
 const services = [
-  {
-    icon: FileText,
-    title: "Ajuste de Estatus",
-    description: "Te ayudamos a obtener tu residencia permanente (Green Card) a través de diferentes vías legales disponibles.",
-  },
-  {
-    icon: Users,
-    title: "Reunificación Familiar",
-    description: "Facilitamos el proceso para reunir a tu familia en Estados Unidos de manera legal y permanente.",
-  },
-  {
-    icon: Heart,
-    title: "Casos Matrimoniales",
-    description: "Asesoría completa para peticiones basadas en matrimonio con ciudadanos o residentes estadounidenses.",
-  },
-  {
-    icon: Shield,
-    title: "DACA y TPS",
-    description: "Asistencia con solicitudes y renovaciones de DACA, TPS y otros programas de protección temporal.",
-  },
-  {
-    icon: Home,
-    title: "Ciudadanía",
-    description: "Te guiamos en el proceso de naturalización para convertirte en ciudadano estadounidense.",
-  },
-  {
-    icon: Briefcase,
-    title: "Permisos de Trabajo",
-    description: "Tramitamos permisos de trabajo y visas laborales para que puedas trabajar legalmente en EE.UU.",
-  },
+  { icon: FileText, title: "Ajuste de Estatus", description: "Preparación y organización de documentos para tu solicitud de residencia permanente (Green Card), con base en la información que tú me proporcionas." },
+  { icon: Users,    title: "Reunificación Familiar", description: "Apoyo en la preparación del paquete de documentos para solicitudes de petición familiar. Tú decides tu trámite, yo organizo tu documentación." },
+  { icon: Heart,    title: "Trámites por Matrimonio", description: "Organización de documentos para solicitudes basadas en matrimonio con ciudadanos o residentes. Te acompaño paso a paso en la preparación." },
+  { icon: Shield,   title: "DACA y TPS", description: "Preparación de formularios para solicitudes y renovaciones de DACA, TPS y otros programas. Llenamos los formularios con la información que tú me das." },
+  { icon: Home,     title: "Ciudadanía (Naturalización)", description: "Preparación del paquete de documentos y formularios para el proceso de naturalización. El cliente decide y firma — yo preparo y organizo." },
+  { icon: Briefcase,title: "Permisos de Trabajo", description: "Organización de documentos y formularios para solicitudes de permiso de trabajo (EAD). Trabajamos con la información que tú nos proporcionas." },
 ];
 
-const Services = () => {
-  return (
-    <section id="services" className="py-20 bg-secondary">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16 animate-fade-in">
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-            Nuestros Servicios
-          </h2>
+const Services = () => (
+  <section id="services" className="py-20 bg-secondary">
+    <div className="container mx-auto px-4">
+
+      <ScrollReveal variant="fade-up">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Nuestros Servicios</h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Ofrecemos soluciones legales completas para todos tus necesidades de inmigración
+            Preparación de documentos para tus solicitudes migratorias — accesible, en español y paso a paso
+          </p>
+          <p className="text-sm text-muted-foreground mt-3 max-w-xl mx-auto bg-background rounded-lg px-4 py-2 border border-border inline-block">
+            ⚖️ Preparamos documentos con base en tu información. No brindamos asesoría legal ni representación ante USCIS o corte.
           </p>
         </div>
+      </ScrollReveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-          {services.map((service, index) => (
-            <Card 
-              key={index} 
-              className="border-none shadow-elegant hover:shadow-glow transition-all duration-300 hover:scale-105 animate-fade-in-up bg-card"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        {services.map((service, i) => (
+          <ScrollReveal key={i} variant="scale-up" delay={i * 80}>
+            <Card className="h-full border-none shadow-elegant hover:shadow-glow transition-all duration-300 hover:scale-105 bg-card">
               <CardHeader>
                 <div className="w-14 h-14 bg-gradient-primary rounded-lg flex items-center justify-center mb-4 shadow-md">
                   <service.icon className="h-7 w-7 text-primary-foreground" />
@@ -66,11 +43,11 @@ const Services = () => {
                 </CardDescription>
               </CardContent>
             </Card>
-          ))}
-        </div>
+          </ScrollReveal>
+        ))}
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Services;
